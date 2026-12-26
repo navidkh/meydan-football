@@ -1,0 +1,7 @@
+import { Match } from '../web/js/sim.js'; import { lineup, squad, stylesOf, allTeams } from '../web/js/data.js';
+const ok = (v, m) => { if (!v) { console.error('FAIL', m); process.exit(1); } }; let et = 0, pens = 0, g = {};
+const run = (o, f) => { const m = new Match({ human: -1, half: 60, teams: [{ lineup: lineup('pgpl:Persepolis') }, { lineup: lineup('pgpl:Esteghlal') }], ...o }); let i = 0; while (m.phase !== 'over' && i++ < 60 * 1500) { if (m.phase === 'break') m.second(); m.step(1 / 60); for (const e of m.events) f && f(e, m); m.events.length = 0; } ok(m.phase === 'over', 'finished ' + JSON.stringify(Object.keys(o))); return m; };
+for (let s = 0; s < 14; s++) { const m = run({ knockout: true, seed: s }, (e) => { if (e.type === 'extra') et++; }); if (m.pens) pens++; ok(m.winner() >= 0, 'winner'); }
+for (const mods of [{ norules: 1 }, { tired: 1 }, { wind: 1 }, { far2: 1 }, { head2: 1 }]) { let t = 0; for (let s = 0; s < 6; s++) { const m = run({ mods, seed: s }, (e) => { if (mods.norules) ok(e.type !== 'foul' && e.type !== 'offside', 'no rules'); }); t += m.score[0] + m.score[1]; } g[Object.keys(mods)[0]] = +(t / 6).toFixed(1); }
+const sc = run({ start: { clock: 75, score: [0, 1] }, seed: 4 }); ok(sc.score[1] >= 1 && sc.half === 2, 'scenario'); const c = {}; for (const t of allTeams()) for (const p of squad(t.id)) for (const x of stylesOf(p)) c[x] = (c[x] || 0) + 1;
+console.log('extra time halves', et, 'shoot-outs', pens, 'goals with modifiers', g, 'styles', c); ok(et > 0 && Object.keys(c).length === 11, 'extra time and styles');

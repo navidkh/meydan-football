@@ -30,7 +30,7 @@ jobs:
           echo "version=$v" >> "$GITHUB_OUTPUT"
       - name: CasaOS file uses this version
         run: grep -q "meydan-football:${{ steps.ver.outputs.version }}" casaos/docker-compose.yml || { echo "::error::Set the same version in casaos/docker-compose.yml"; exit 1; }
-      - run: node test/sim.mjs 30 && node test/comp.mjs && node test/career.mjs
+      - run: node test/sim.mjs 30 && node test/comp.mjs && node test/career.mjs && node test/club.mjs && node test/extra.mjs
       - name: Build and smoke test
         run: |
           docker build -t game:ci .

@@ -278,8 +278,9 @@ for (const L of LEAGUES) {
   });
 }
 export const team = (id) => TEAMS[id];
-export const league = (id) => LEAGUES.find((l) => l.id === id);
-export const allTeams = () => Object.values(TEAMS);
+const MY = { id: 'my', en: 'My Club', fa: 'باشگاه من', reg: 'as', hidden: true, teams: ['my:club'] };
+export const league = (id) => (id === 'my' ? MY : LEAGUES.find((l) => l.id === id));
+export const allTeams = () => Object.values(TEAMS).filter((t) => t.league !== 'my');
 
 let edits = {};
 export function setEdits(e) { edits = e || {}; for (const t of allTeams()) delete t.squad; }
@@ -329,7 +330,10 @@ export function squad(id) {
   return (t.squad = out);
 }
 
+let XI = {}; export const setXI = (x) => { XI = x; };
+export const needOf = (f) => NEED[f];
 export function lineup(id, form = '4-3-3') {
+  const w = XI[id]; if (w && w.form === form) { const q = squad(id), l = w.nums.map((n) => q.find((p) => p.num === n)); if (l.every(Boolean) && new Set(l).size === 11) return l; }
   const s = [...squad(id)].sort((a, b) => b.ovr - a.ovr), take = [];
   const grab = (pos) => {
     let i = s.findIndex((p) => p.pos === pos);
@@ -352,3 +356,13 @@ export const UCL = ['esp:Real Madrid', 'fra:Paris Saint-Germain', 'ita:Como', 'e
 export const ageOf = (p) => p.age ?? (p.age = BORN[p.en] ? 2026 - BORN[p.en] : p.gen ? 19 + (p.look % 13) : 21 + (p.look % 12));
 export const valueOf = (p) => { const a = ageOf(p), k = a < 21 ? 1.5 : a < 25 ? 1.3 : a < 29 ? 1.05 : a < 32 ? .65 : .3; return Math.max(.05, Math.round(Math.pow(Math.max(1, p.ovr - 55) / 10, 3.6) * 1.55 * k * 100) / 100); }; // millions
 export { makePlayer };
+
+// PlayStyles: worked out from a player's strongest sides, so every squad has them
+export const STYLES = { fin: ['Finesse', 'شوت کات‌دار'], pow: ['Power shot', 'شوت قدرتی'], inc: ['Incisive pass', 'پاس نافذ'], dead: ['Dead ball', 'ضربه ایستگاهی'], rap: ['Rapid', 'تندرو'], tec: ['Technical', 'تکنیکی'], int: ['Intercept', 'قطع توپ'], sld: ['Slide tackle', 'تکل کشویی'], air: ['Aerial', 'سرزن'], stop: ['Shot stopper', 'مهارکننده'], far: ['Far reach', 'شیرجه بلند'] };
+export function stylesOf(p) {
+  const n = p.ovr >= 87 ? 3 : p.ovr >= 80 ? 2 : p.ovr >= 71 ? 1 : 0; if (p.pos === 'G') return ['stop', 'far'].slice(0, Math.min(2, n));
+  const b = (k) => ((p.look >> k) & 7) * .9, v = { fin: p.shot + p.drib * .1 - 8 + b(0), pow: p.shot + p.phys * .1 - 8 + b(2), inc: p.pass - 1 + b(4), dead: (p.pass + p.shot) / 2 - 1 + b(6), rap: p.pace - 1 + b(8), tec: p.drib - 1 + b(10), int: p.def - 1 + b(12), sld: p.def - 3 + b(14), air: p.phys + (p.h - 1.8) * 60 - 4 + b(5) };
+  return Object.entries(v).sort((x, y) => y[1] - x[1]).slice(0, n).map((x) => x[0]);
+}
+let mine = null; // the club from My Club mode
+export function setMine(c) { mine = c ? { id: 'my:club', league: 'my', en: c.name, fa: c.name, rating: c.rating, c1: c.c1, c2: c.c2, c3: c.c3, pat: c.pat, pool: c.pool } : null; if (mine) { TEAMS['my:club'] = mine; mine.squad = c.sq; } else delete TEAMS['my:club']; }

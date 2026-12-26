@@ -4,6 +4,9 @@ A 3D football game for one person, self-hosted on CasaOS. Runs in the browser on
 
 - Control **the whole team** or **one player**, always in landscape
 - **Careers:** manager (transfers, training, academy, board targets, promotion) or player (create yourself, skill points, transfers, national team)
+- **My Club:** your own name and kit, eight divisions, transfers, training and facilities
+- **Gauntlet**, a **daily scenario**, custom tournaments and achievements
+- Spoken commentary, line-up editor, five game plans, 11 PlayStyles, player comparison, extra time
 - **22 leagues** in Iran, Asia, Europe and the Americas
 - **Tournaments:** World Cup with the real 2026 groups, both Champions Leagues, Asian Cup, league seasons, knock-out cups
 - **Challenges:** free kicks, penalty shoot-out, golden goal, training
@@ -51,6 +54,8 @@ To go back, set **Tag** to an older number. The game shows its version under Set
 - `web/js/world.js`: generated leagues and World Cup squads
 - `web/js/comp.js`: leagues and cups
 - `web/js/career.js`, `career-ui.js`: careers
+- `web/js/club.js`, `modes-ui.js`: My Club, Gauntlet, daily scenario, custom tournament, line-ups
+- `web/js/comm.js`: commentary
 - `web/js/main.js`, `input.js`, `audio.js`: screens, controls, sound
 - `server.js`: web server, password, save file
 - `test/`: plays full matches and competitions
