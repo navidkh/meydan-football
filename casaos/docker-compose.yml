@@ -1,0 +1,30 @@
+name: meydan-football
+services:
+  meydan-football:
+    image: ghcr.io/navidkh/meydan-football:1.0.0
+    container_name: meydan-football
+    restart: unless-stopped
+    environment:
+      PASSWORD: ""
+    ports:
+      - target: 8080
+        published: "8099"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/meydan-football
+        target: /data
+x-casaos:
+  architectures: [amd64, arm64]
+  main: meydan-football
+  category: Games
+  title:
+    en_us: Meydan
+  tagline:
+    en_us: 3D football game
+  description:
+    en_us: 3D football with Iranian and Asian leagues. Progress is saved in /DATA/AppData/meydan-football.
+  icon: https://raw.githubusercontent.com/navidkh/meydan-football/main/web/icon-512.png
+  index: /
+  port_map: "8099"
+  scheme: http
