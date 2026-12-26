@@ -1,7 +1,7 @@
 name: meydan-football
 services:
   meydan-football:
-    image: ghcr.io/navidkh/meydan-football:1.3.0
+    image: ghcr.io/navidkh/meydan-football:1.4.0
     container_name: meydan-football
     restart: unless-stopped
     environment:

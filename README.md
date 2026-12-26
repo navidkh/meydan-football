@@ -10,7 +10,7 @@ A 3D football game for one person, self-hosted on CasaOS. Runs in the browser on
 - **22 leagues** in Iran, Asia, Europe and the Americas
 - **Tournaments:** World Cup with the real 2026 groups, both Champions Leagues, Asian Cup, league seasons, knock-out cups
 - **Challenges:** free kicks, penalty shoot-out, golden goal, training
-- Offside, cards, finesse shots, chips, substitutions, replays, day, sunset, night and rain
+- Directional skill moves, jockeying, shoulder duels, one-twos, offside, cards, finesse shots, chips, substitutions, replays, day, sunset, night and rain
 - Touch, keyboard and Bluetooth controllers
 
 ## Data

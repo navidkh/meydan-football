@@ -99,3 +99,6 @@ input[type=text]{width:100%;font:inherit;padding:12px;border-radius:10px;border:
 .cols.lineup{margin-top:12px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.bench{max-height:230px;overflow:auto}
 .kit.big{width:104px;height:110px}.run{display:flex;gap:5px;margin:8px 0}.run i{width:20px;height:20px;border-radius:6px;background:#ffffff24}.run .W{background:#4fd37a}.run .D{background:#d9d9d9}.run .L{background:#ff6a5c}
 .att.two{grid-template-columns:92px 1fr 34px;min-height:32px}.att .hi{color:var(--saf)}.list.two{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.list .done{color:var(--saf)}.cta:disabled{opacity:.45}
+
+/* ---- 1.4: green zone in the shot bar ---- */
+#bar.shot{overflow:visible}#bar.shot:after{content:"";position:absolute;left:42%;width:28%;top:-4px;bottom:-4px;border:2px solid #4fe07a;border-radius:6px}#bar.shot i{border-radius:5px}
