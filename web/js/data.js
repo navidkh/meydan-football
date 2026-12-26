@@ -4,6 +4,8 @@
 // Player ratings are estimates. Teams without a SQUADS entry get generated players.
 
 import { EXTRA } from './squads-ir.js';
+import { MORE, REAL, WC_GROUPS } from './world.js';
+export { WC_GROUPS };
 
 export const LEAGUES = [
   { id: 'pgpl', en: 'Persian Gulf Pro League', fa: 'لیگ برتر خلیج فارس', cc: 'IR', names: 'ir', teams: `
@@ -198,6 +200,9 @@ const SQUADS = {
   'nat:Iran': `1 GK Alireza Beiranvand=علیرضا بیرانوند*82;2 DF Saleh Hardani=صالح حردانی*79;3 DF Ehsan Hajsafi=احسان حاج‌صفی*79;4 DF Shojae Khalilzadeh=شجاع خلیل‌زاده*81;5 DF Milad Mohammadi=میلاد محمدی*80;6 MF Saeid Ezatolahi=سعید عزت‌اللهی*81;7 MF Alireza Jahanbakhsh=علیرضا جهانبخش*81;8 MF Mohammad Mohebi=محمد محبی*82;9 FW Mehdi Taremi=مهدی طارمی*87;10 FW Mehdi Ghayedi=مهدی قایدی*82;11 FW Ali Alipour=علی علیپور*80;12 GK Payam Niazmand=پیام نیازمند*81;13 DF Hossein Kanaanizadegan=حسین کنعانی‌زادگان*80;14 MF Saman Ghoddos=سامان قدوس*81;15 MF Roozbeh Cheshmi=روزبه چشمی*79;16 MF Mahdi Torabi=مهدی ترابی*81;17 DF Aria Yousefi=آریا یوسفی*79;18 MF Mohammad Ghorbani=محمد قربانی*79;19 DF Ali Nemati=علی نعمتی*78;20 FW Amirhossein Hosseinzadeh=امیرحسین حسین‌زاده*81;21 MF Amirmohammad Razzaghinia=امیرمحمد رزاقی‌نیا*78;22 GK Hossein Hosseini=سیدحسین حسینی*79;23 DF Ramin Rezaeian=رامین رضاییان*82;24 FW Dennis Eckert=دنیس اکرت*79;25 FW Shahriyar Moghanlou=شهریار مغانلو*79;26 DF Danial Eiri=دانیال ایری*77`,
 };
 
+// Star ratings (estimates). Everyone else is rated from the strength of the team.
+const STARS = {}; `Kylian Mbappé 92,Erling Haaland 91,Lamine Yamal 92,Rodri 90,Vinícius Júnior 89,Jude Bellingham 90,Ousmane Dembélé 91,Vitinha 90,Pedri 90,Harry Kane 90,Michael Olise 89,Florian Wirtz 87,Jamal Musiala 88,Raphinha 88,Federico Valverde 88,Achraf Hakimi 89,Nuno Mendes 88,João Neves 87,Bukayo Saka 87,Declan Rice 88,William Saliba 88,Gabriel Magalhães 88,Virgil van Dijk 87,Alisson 88,Gianluigi Donnarumma 89,Thibaut Courtois 89,Mike Maignan 87,Unai Simón 86,David Raya 88,Joan García 86,Emiliano Martínez 86,Mohamed Salah 87,Lionel Messi 86,Cristiano Ronaldo 84,Son Heung-min 84,Heung-min Son 84,Kim Min-jae 85,Lee Kang-in 83,Lautaro Martínez 88,Julián Alvarez 88,Alexis Mac Allister 87,Enzo Fernández 86,Moisés Caicedo 88,Cole Palmer 86,Phil Foden 86,Bruno Fernandes 87,Rúben Dias 87,Bernardo Silva 85,Rafael Leão 85,Marquinhos 87,Désiré Doué 87,Bradley Barcola 85,Frenkie de Jong 87,Jules Koundé 86,Pau Cubarsí 86,Dani Olmo 85,Ferran Torres 84,Nico Williams 85,Mikel Oyarzabal 84,Martín Zubimendi 85,Kevin De Bruyne 84,Jérémy Doku 86,Romelu Lukaku 82,Luka Modrić 83,Joško Gvardiol 85,Martin Ødegaard 87,Alexander Sørloth 84,Alexander Isak 87,Viktor Gyökeres 86,Granit Xhaka 84,Manuel Akanji 84,Hakan Çalhanoğlu 85,Arda Güler 85,Kenan Yıldız 85,Sadio Mané 82,Nicolas Jackson 81,Omar Marmoush 84,Riyad Mahrez 81,Luis Díaz 87,James Rodríguez 78,Darwin Núñez 81,Ronald Araújo 83,Christian Pulisic 84,Alphonso Davies 84,Jonathan David 83,Santiago Giménez 80,Edson Álvarez 80,Takefusa Kubo 82,Kaoru Mitoma 83,Wataru Endō 80,Ritsu Dōan 82,Takumi Minamino 80,Brahim Díaz 84,Joshua Kimmich 88,Jonathan Tah 86,Antonio Rüdiger 85,Nico Schlotterbeck 85,Kai Havertz 85,Aurélien Tchouaméni 86,Dayot Upamecano 86,Rayan Cherki 86,Ryan Gravenberch 87,Cody Gakpo 85,Tijjani Reijnders 85,Denzel Dumfries 84,Micky van de Ven 85,Reece James 84,Marc Guéhi 85,Elliot Anderson 84,Matheus Cunha 85,Bruno Guimarães 87,Casemiro 83,Estêvão 84,Endrick 81,Neymar 80,Sadio Mané 82,Kalidou Koulibaly 82,Rúben Neves 82,Salem Al-Dawsari 81,Akram Afif 82,Abdukodir Khusanov 82,Eldor Shomurodov 80,Mousa Al-Taamari 80,Aymen Hussein 77,Franck Kessié 81`.split(',').forEach((x) => { const i = x.lastIndexOf(' '); STARS[x.slice(0, i)] = +x.slice(i + 1); });
+
 const POOL = {
   ir: [['Ali=علی','Reza=رضا','Amir=امیر','Hossein=حسین','Mohammad=محمد','Mehdi=مهدی','Saeed=سعید','Milad=میلاد','Omid=امید','Arman=آرمان','Farzad=فرزاد','Kian=کیان','Navid=نوید','Sina=سینا','Pouya=پویا','Behnam=بهنام','Arash=آرش','Meysam=میثم','Siavash=سیاوش','Yaser=یاسر'],
        ['Rahimi=رحیمی','Karimi=کریمی','Ahmadi=احمدی','Moradi=مرادی','Hashemi=هاشمی','Jafari=جعفری','Bagheri=باقری','Sadeghi=صادقی','Rostami=رستمی','Shiri=شیری','Najafi=نجفی','Kazemi=کاظمی','Soltani=سلطانی','Ebrahimi=ابراهیمی','Naderi=نادری','Tavakoli=توکلی','Akbari=اکبری','Heydari=حیدری','Ghasemi=قاسمی','Yazdani=یزدانی','Mousavi=موسوی','Salehi=صالحی','Zarei=زارعی','Bahrami=بهرامی','Nouri=نوری']],
@@ -212,6 +217,20 @@ const POOL = {
   au: [['Jack=جک','Liam=لیام','Josh=جاش','Ryan=رایان','Nathan=ناتان','Luke=لوک','Ben=بن','Tom=تام','Callum=کالوم','Mitchell=میچل','Lachlan=لاکلان','Riley=رایلی','Dylan=دیلن','Marco=مارکو'],
        ['Wilson=ویلسون','Taylor=تیلور','Campbell=کمپبل','Walker=واکر','Mitchell=میچل','Anderson=اندرسون','Harris=هریس','Kelly=کلی','Murphy=مورفی','Russo=روسو','Clarke=کلارک','Papas=پاپاس','Bennett=بنت','Collins=کالینز','Hughes=هیوز','Foster=فاستر','Grant=گرنت','Reid=رید','Young=یانگ','Webb=وب']],
 };
+const W = (s) => s.split(' ').map((n) => n + '=' + n);
+Object.assign(POOL, {
+  en: [W('Harry Jack Oliver George Charlie Thomas James Lewis Mason Tyler Connor Jamie Callum Owen'), W('Baker Turner Phillips Cooper Ward Bailey Marshall Palfrey Hudson Barlow Holmes Fletcher Pearce Dawson Lowe Hartley Osborne Whitfield Marsh Gibbs')],
+  es: [W('Álvaro Sergio Pablo Javier Hugo Marcos Diego Adrián Iker Rubén Mario Carlos Jorge Óscar'), W('García Romero Navarro Molina Ortega Delgado Castro Rubio Marín Iglesias Medina Cortés Garrido Santos Lozano Cano Prieto Vega Fuentes Calvo')],
+  it: [W('Marco Luca Matteo Andrea Lorenzo Davide Simone Federico Riccardo Alessio Nicolò Giacomo Filippo Pietro'), W('Rossi Ferrari Esposito Bianchi Romano Ricci Marino Greco Conti Gallo Costa Fontana Moretti Barbieri Lombardi Rinaldi Caruso Ferri Villa Serra')],
+  de: [W('Lukas Leon Felix Jonas Maximilian Niklas Tim Julian Moritz Finn Philipp Jan Tobias Erik'), W('Schmidt Fischer Weber Wagner Becker Hoffmann Koch Richter Klein Wolf Neumann Schwarz Zimmermann Krüger Hartmann Lange Krause Lehmann Huber Vogel')],
+  fr: [W('Lucas Hugo Enzo Théo Antoine Maxime Baptiste Yanis Mathis Clément Romain Kevin Ismaël Axel'), W('Martin Bernard Dubois Moreau Laurent Lefebvre Garnier Faure Rousseau Fontaine Chevalier Lambert Diallo Traoré Camara Keita Mercier Blanc Guerin Perrin')],
+  nl: [W('Daan Sem Lars Thijs Bram Jesse Ruben Luuk Sven Tim Joris Niels Milan Stijn'), W('Jansen Bakker Visser Smit Meijer Mulder Bos Vos Peters Hendriks Dekker Brouwer Dijkstra Kok Willems Verhoeven Kuipers Postma Schouten Maas')],
+  pt: [W('João Tiago Diogo Gonçalo Rafael Pedro André Miguel Bruno Ricardo Gustavo Lucas Thiago Matheus'), W('Silva Santos Ferreira Pereira Oliveira Costa Rodrigues Martins Sousa Fernandes Gomes Lopes Marques Almeida Ribeiro Pinto Carvalho Teixeira Moreira Correia')],
+  tr: [W('Emre Mert Burak Kerem Yusuf Ozan Cenk Efe Berkay Umut Serkan Hakan Deniz Okan'), W('Yılmaz Kaya Demir Şahin Çelik Yıldırım Öztürk Aydın Arslan Doğan Kılıç Aslan Çetin Kara Koç Kurt Özdemir Polat Aksoy Güneş')],
+  sv: [W('Erik Oscar Gustav Viktor Anton Axel Hugo Elias Linus Filip Simon Isak Jonas Albin'), W('Andersson Johansson Karlsson Nilsson Eriksson Larsson Olsson Persson Svensson Gustafsson Lindberg Lindström Berg Sandberg Holm Nyström Ekström Hedlund Björk Sjögren')],
+  cn: [W('Wei Hao Jun Lei Ming Tao Bo Peng Jie Long Yu Chao Xin Kai'), W('Wang Li Zhang Liu Chen Yang Zhao Huang Zhou Wu Xu Sun Ma Zhu Hu Guo Lin He Gao Luo')],
+  us: [W('Tyler Brandon Cameron Jordan Austin Logan Caleb Hunter Diego Miles Aidan Ethan Noah Mateo'), W('Johnson Brown Davis Miller Garcia Martinez Robinson Lewis Hall Allen Rivera Sanchez Morris Reed Cook Morgan Bell Howard Brooks Price')],
+});
 POOL.mix = [[...POOL.ar[0].slice(0, 6), ...POOL.uz[0].slice(0, 5), 'Arif=عارف', 'Dani=دانی', 'Bao=بائو', 'Minh=مین', 'Somchai=سومچای'],
   ['Santoso=سانتوسو', 'Nguyen=نگوین', 'Tran=تران', 'Wang=وانگ', 'Chen=چن', 'Zhang=ژانگ', 'Rahman=رحمان', 'Singh=سینگ', 'Hakim=حکیم', 'Suksan=سوکسان', 'Pham=فام', 'Ismail=اسماعیل', 'Li=لی', 'Malik=مالک', 'Wijaya=ویجایا', 'Chan=چان', 'Khan=خان', 'Le=له', 'Yusof=یوسف', 'Das=داس', 'Boon=بون', 'Liu=لیو', 'Aziz=عزیز', 'Hamid=حمید']];
 
@@ -246,8 +265,12 @@ function makePlayer(num, pos, en, fa, ovr, r) {
   return p;
 }
 
+for (const m of MORE) LEAGUES.push(m);
+const REG = { pgpl: 'ir', azd: 'ir', xtra: 'as', nat: 'nt' };
+const BORN = {}; for (const id in REAL) REAL[id] = REAL[id].split(',').map((x) => { const [a, y] = x.split('|'), n = a.replace(/^\d+\w /, ''); BORN[n] = y > '50' ? 1900 + +y : 2000 + +y; return a; }).join(',');
 const TEAMS = {};
 for (const L of LEAGUES) {
+  L.reg ||= REG[L.id] || 'as';
   L.teams = L.teams.trim().split('\n').map((line) => {
     const [en, fa, rating, c1, c2, c3, pat, pool] = line.split('|');
     const t = { id: L.id + ':' + en, league: L.id, en, fa, rating: +rating, c1, c2, c3, pat, pool: pool || L.names };
@@ -260,9 +283,11 @@ export const allTeams = () => Object.values(TEAMS);
 
 let edits = {};
 export function setEdits(e) { edits = e || {}; for (const t of allTeams()) delete t.squad; }
-export const isReal = (id) => !!(SQUADS[id] || EXTRA[id]);
+export const isReal = (id) => !!(SQUADS[id] || EXTRA[id] || REAL[id]);
 
+let over = null; export const setOverride = (o) => { over = o; };
 export function squad(id) {
+  if (over && over[id]) return over[id];
   const t = TEAMS[id];
   if (t.squad) return t.squad;
   const r = rng(hash(id));
@@ -286,6 +311,12 @@ export function squad(id) {
       const first = [0, 2, 3, 4, 5, 9, 10, 11, 16, 17, 18].includes(i);
       return makePlayer(nums[i], pos, en, fa, t.rating + (first ? Math.round((r() - .35) * 5) : -4 - Math.floor(r() * 4)), r);
     });
+  }
+  if (REAL[id]) { // World Cup 2026 squads: complete for nations, partial for clubs
+    const nat = t.league === 'nat' || t.league === 'wcn', real = REAL[id].split(',').map((s) => { const m = s.match(/^(\d+)([GDMF]) (.+)$/); return makePlayer(+m[1], m[2], m[3], m[3], STARS[m[3]] || t.rating - (nat ? 6 : 4) + Math.floor(r() * 5), r); });
+    if (nat) for (const p of real) if (STARS[p.en]) { const o = STARS[p.en], q = makePlayer(p.num, p.pos, p.en, p.fa, o, r); Object.assign(p, q); }
+    const need = { G: 2, D: 7, M: 7, F: 5 }, have = new Set((nat ? [] : EXTRA[id] || SQUADS[id] ? [] : real).map((p) => p.num));
+    if (nat || !(EXTRA[id] || SQUADS[id])) { if (!nat) for (const p of out) if (real.filter((q) => q.pos === p.pos).length < need[p.pos]) { let n = p.num; while (have.has(n)) n++; have.add(n); const q = makePlayer(n, p.pos, p.en, p.fa, t.rating - 7 + Math.floor(r() * 3), r); q.gen = true; real.push(q); } out = real; }
   }
   if (EXTRA[id]) { // real names first, generated players fill the gaps
     const real = EXTRA[id].split(",").map((s, i) => { const m = s.match(/^(\d+)([GDMF]) (.+)$/); return makePlayer(+m[1] || 51 + i, m[2], m[3], m[3], t.rating - 3 + Math.floor(r() * 6), r); });
@@ -315,3 +346,9 @@ export const ACL = {
   west: ['spl:Al-Ahli', 'spl:Al-Nassr', 'spl:Al-Hilal', 'spl:Al-Qadsiah', 'spl:Al-Ittihad', 'uae:Al Ain', 'uae:Shabab Al Ahli', 'uae:Al Wasl', 'qsl:Al Sadd', 'qsl:Al-Gharafa', 'qsl:Al-Shamal', 'pgpl:Esteghlal', 'pgpl:Tractor', 'uzb:Neftchi Fergana', 'uzb:Pakhtakor', 'xtra:Al-Quwa Al-Jawiya'],
   east: ['j1:Kashima Antlers', 'j1:Vissel Kobe', 'j1:Kashiwa Reysol', 'j1:Kyoto Sanga', 'j1:Gamba Osaka', 'kl1:Daejeon Hana Citizen', 'kl1:Jeonbuk Hyundai Motors', 'kl1:Pohang Steelers', 'xtra:Buriram United', 'xtra:Port FC', 'xtra:Ratchaburi', 'xtra:Shanghai Port', 'xtra:Beijing Guoan', 'aus:Newcastle Jets', 'xtra:Johor Darul Tazim', 'xtra:Cong An Ha Noi'],
 };
+
+// UEFA Champions League 2026-27 league-phase field
+export const UCL = ['esp:Real Madrid', 'fra:Paris Saint-Germain', 'ita:Como', 'esp:Barcelona', 'epl:Liverpool', 'esp:Real Betis', 'epl:Arsenal', 'epl:Manchester City', 'por:Sporting CP', 'ger:Borussia Dortmund', 'epl:Aston Villa', 'ita:Inter', 'xeu:Club Brugge', 'tur:Galatasaray', 'ger:Bayern Munich', 'tur:Fenerbahçe', 'ger:VfB Stuttgart', 'esp:Atlético Madrid', 'epl:Manchester United', 'xeu:Bodø/Glimt', 'xeu:LASK', 'por:Porto', 'ger:RB Leipzig', 'esp:Villarreal', 'ita:Roma', 'xeu:Shakhtar Donetsk', 'xeu:Viking', 'ita:Napoli', 'fra:Lille', 'ned:PSV Eindhoven', 'xeu:AEK Athens', 'ned:Feyenoord', 'xeu:Sabah', 'fra:Lens', 'xeu:Slavia Prague', 'xeu:Slovan Bratislava'];
+export const ageOf = (p) => p.age ?? (p.age = BORN[p.en] ? 2026 - BORN[p.en] : p.gen ? 19 + (p.look % 13) : 21 + (p.look % 12));
+export const valueOf = (p) => { const a = ageOf(p), k = a < 21 ? 1.5 : a < 25 ? 1.3 : a < 29 ? 1.05 : a < 32 ? .65 : .3; return Math.max(.05, Math.round(Math.pow(Math.max(1, p.ovr - 55) / 10, 3.6) * 1.55 * k * 100) / 100); }; // millions
+export { makePlayer };

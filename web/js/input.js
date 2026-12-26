@@ -1,15 +1,17 @@
 // Touch stick and buttons, keyboard, and game controllers. Produces a stick vector (screen space) and timed actions.
 export const stick = { x: 0, y: 0, sprint: false }; export const acts = []; export const charge = { k: null, t: 0 };
 const KEYS = { KeyJ: 'pass', KeyK: 'shoot', KeyL: 'through', KeyI: 'lob', Space: 'skill' }, held = new Set(), PAD = { 0: 'pass', 1: 'shoot', 2: 'lob', 3: 'through', 4: 'switch', 5: 'skill' }; let touch = null, pad = {}, padOn = false, onPause = () => {}, active = false;
+export const view = { rot: false }; const XY = (e) => (view.rot ? [e.clientY, innerWidth - e.clientX] : [e.clientX, e.clientY]);
+let mod = false, used = false;
 export const enable = (v) => { active = v; if (!v) reset(); };
-export function reset() { stick.x = stick.y = 0; stick.sprint = false; acts.length = 0; charge.k = null; held.clear(); touch = null; }
-const down = (k) => { if (!active) return; if (k === 'skill' || k === 'switch') { acts.push({ k, p: 0 }); return; } charge.k = k; charge.t = performance.now(); };
+export function reset() { stick.x = stick.y = 0; stick.sprint = false; acts.length = 0; charge.k = null; held.clear(); touch = null; mod = false; }
+const down = (k) => { if (!active) return; if (k === 'skill') { mod = true; used = false; return; } if (k === 'switch') { acts.push({ k, p: 0 }); return; } charge.k = k; charge.t = performance.now(); };
 export const power = () => (charge.k ? Math.min(1, (performance.now() - charge.t) / 750) : 0);
-const up = (k) => { if (charge.k !== k) return; acts.push({ k, p: power() }); charge.k = null; };
+const up = (k) => { if (k === 'skill') { if (mod && !used) acts.push({ k, p: 0 }); mod = false; return; } if (charge.k !== k) return; if (mod) used = true; acts.push({ k, p: power(), f: mod }); charge.k = null; };
 export function init(el, pause) {
   onPause = pause; const zone = el.querySelector('#stick'), knob = el.querySelector('#knob'), base = el.querySelector('#base'); const R = 56;
-  const mv = (e) => { let dx = e.clientX - touch.x, dy = e.clientY - touch.y; const d = Math.hypot(dx, dy); if (d > R) { touch.x += dx * (1 - R / d); touch.y += dy * (1 - R / d); dx *= R / d; dy *= R / d; } const m = Math.min(1, d / R), k = m < .12 ? 0 : 1; stick.x = dx / R * k; stick.y = dy / R * k; base.style.transform = `translate(${touch.x}px,${touch.y}px)`; knob.style.transform = `translate(${dx}px,${dy}px)`; };
-  zone.addEventListener('pointerdown', (e) => { if (touch) return; touch = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { zone.setPointerCapture(e.pointerId); } catch {} base.classList.add('on'); mv(e); });
+  const mv = (e) => { const [cx, cy] = XY(e); let dx = cx - touch.x, dy = cy - touch.y; const d = Math.hypot(dx, dy); if (d > R) { touch.x += dx * (1 - R / d); touch.y += dy * (1 - R / d); dx *= R / d; dy *= R / d; } const m = Math.min(1, d / R), k = m < .12 ? 0 : 1; stick.x = dx / R * k; stick.y = dy / R * k; base.style.transform = `translate(${touch.x}px,${touch.y}px)`; knob.style.transform = `translate(${dx}px,${dy}px)`; };
+  zone.addEventListener('pointerdown', (e) => { if (touch) return; const [cx, cy] = XY(e); touch = { id: e.pointerId, x: cx, y: cy }; try { zone.setPointerCapture(e.pointerId); } catch {} base.classList.add('on'); mv(e); });
   zone.addEventListener('pointermove', (e) => { if (touch && e.pointerId === touch.id) mv(e); });
   const end = (e) => { if (!touch || e.pointerId !== touch.id) return; touch = null; stick.x = stick.y = 0; base.classList.remove('on'); base.style.transform = knob.style.transform = ''; }; zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
   el.querySelectorAll('[data-k]').forEach((b) => { const k = b.dataset.k; b.addEventListener('pointerdown', (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch {} b.classList.add('on'); if (k === 'sprint') stick.sprint = true; else down(k); }); const u = () => { b.classList.remove('on'); if (k === 'sprint') stick.sprint = false; else up(k); }; b.addEventListener('pointerup', u); b.addEventListener('pointercancel', u); });

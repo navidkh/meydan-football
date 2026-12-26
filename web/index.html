@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Meydan</title>
-<meta name="claude:search" content="A 3D football game for phone and computer, played with an on-screen stick and buttons. Control a whole team or a single player in Iranian and other Asian leagues, cups and national-team tournaments. English and Persian.">
+<meta name="claude:search" content="A 3D football game for phone and computer, played with an on-screen stick and buttons. Control a whole team or a single player, start a manager or player career, and play leagues, cups, the World Cup and challenges in Asia, Europe and the Americas. English and Persian.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0b2a6b">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -12,18 +12,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="gl"></canvas>
+<div id="app">
+<canvas id="gl"></canvas><div id="vig"></div>
 <div id="fade"></div>
 <section id="hud" hidden>
   <div id="stick"><div id="base"><i id="knob"></i></div></div>
   <header><div id="score"></div><button id="pauseB" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></header>
   <div id="note"></div>
   <canvas id="radar" width="230" height="150"></canvas>
-  <div id="who"></div><div id="bar"><i></i></div>
+  <div id="intro" hidden></div><div id="who"></div><div id="bar"><i></i></div>
   <div id="pad"><button data-k="through"></button><button data-k="lob"></button><button data-k="shoot"></button><button data-k="pass"></button><button data-k="skill"></button><button data-k="sprint"></button></div>
   <button id="skip" hidden></button>
 </section>
 <main id="ui"></main>
+</div>
 <noscript>Meydan needs JavaScript.</noscript>
 <script type="module" src="js/main.js"></script>
 </body>

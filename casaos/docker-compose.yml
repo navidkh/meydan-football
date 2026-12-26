@@ -1,7 +1,7 @@
 name: meydan-football
 services:
   meydan-football:
-    image: ghcr.io/navidkh/meydan-football:1.0.0
+    image: ghcr.io/navidkh/meydan-football:1.1.0
     container_name: meydan-football
     restart: unless-stopped
     environment:
@@ -23,7 +23,7 @@ x-casaos:
   tagline:
     en_us: 3D football game
   description:
-    en_us: 3D football with Iranian and Asian leagues. Progress is saved in /DATA/AppData/meydan-football.
+    en_us: 3D football with careers, leagues and cups from Iran to Europe. Progress is saved in /DATA/AppData/meydan-football.
   icon: https://raw.githubusercontent.com/navidkh/meydan-football/main/web/icon-512.png
   index: /
   port_map: "8099"
