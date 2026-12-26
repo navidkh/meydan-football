@@ -513,7 +513,7 @@ export class Match {
       let reach = .85 + Math.max(0, dT - react) * (4.1 + p.d.gk * .022) + this.gauss() * .22; reach = Math.min(reach, this.fk ? 2.15 : s.free ? 2.75 : 3.3); if (Math.abs(dz) > 1.7 && q.y > 1.4) reach -= .25 + this.r() * .4;
       if (this.human >= 0 && p.team !== this.human) reach *= 1 + this.lv.save;
       if (pen) { let g = this.r() < .4 ? 0 : (this.r() < .5 ? -1 : 1); if (this.human === p.team && this.mode === 'team' && Math.abs(this.input.z) > .3) g = Math.sign(this.input.z); const right = g === 0 ? Math.abs(dz) < .9 : Math.sign(dz) === g; s.save = right && Math.abs(dz) < 2.9 && this.r() < .45 + p.d.gk * .003; if (!right) dz = g * 2; }
-      else s.save = Math.abs(dz) < reach && q.y < 2.55 - Math.max(0, Math.abs(dz) - 2.2) * .5 && this.r() < .97;
+      else s.save = Math.abs(dz) < reach && q.y < 2.55 - Math.max(0, Math.abs(dz) - 2.2) * .5 && this.r() < (this.fk ? .72 + this.lv.save * 1.2 : .97);
       s.hit = { t: this.t + dT, z: q.z, y: q.y, dz }; s.start = this.t + Math.min(react, dT * .5);
       const far = clamp(dz, -3, 3); s.go = s.save ? dz : far * .8;
     }

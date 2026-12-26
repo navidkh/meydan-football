@@ -4,7 +4,7 @@ A 3D football game for one person, self-hosted on CasaOS. Runs in the browser on
 
 - Control **the whole team** or **one player**, always in landscape
 - **Careers:** manager (transfers, training, academy, board targets, promotion) or player (create yourself, skill points, transfers, national team)
-- **24 leagues** in Iran, Asia, Europe and the Americas
+- **22 leagues** in Iran, Asia, Europe and the Americas
 - **Tournaments:** World Cup with the real 2026 groups, both Champions Leagues, Asian Cup, league seasons, knock-out cups
 - **Challenges:** free kicks, penalty shoot-out, golden goal, training
 - Offside, cards, finesse shots, chips, substitutions, replays, day, sunset, night and rain
